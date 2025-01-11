@@ -14,7 +14,7 @@ Data is stored in column families.  You store key value pairs.  When using Tides
 
 Each column family has a write ahead log which contains the state of your memtable.  Each operation is written to WAL before memtable.  The WAL is truncated on flush.  The WAL is also replayed on TidesDB start up for each column family. 
 
-Column family sstables can be compacted manually or in the background partially, incrementally and automatically based on configured conditions.  A compaction uses step merge operations to merge pairs of sstables expiring keys if ttl is set, removing tombstoned values and merging older key value pairs, whilst trying to achieve a sorted block layout within the new merged sstable.  
+Column family sstables can be compacted manually using multi-threaded compaction which will pair and merge all your sstables in a column family, or in the background partially, incrementally and automatically based on configured conditions.  A compaction uses step merge operations to merge pairs of sstables expiring keys if ttl is set, removing tombstoned values and merging older key value pairs, whilst trying to achieve a sorted block layout within the new merged sstable.  
 
 ![Screenshot from 2025-01-10 20-27-27](https://github.com/user-attachments/assets/aa959305-70e1-4de3-9ba4-a5aa882afcdf)
 

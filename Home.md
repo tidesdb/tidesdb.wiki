@@ -6,3 +6,6 @@ https://github.com/tidesdb/tidesdb/wiki/SST-File
 
 ### The Cursor
 https://github.com/tidesdb/tidesdb/wiki/The-Cursor
+
+### Time to live
+https://github.com/tidesdb/tidesdb/wiki/Time-to-live

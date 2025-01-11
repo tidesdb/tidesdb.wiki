@@ -1,0 +1,17 @@
+# What is TidesDB? 
+TidesDB is a passion project started by the lead maintainer Alex Gaetano Padula. It is a time-series log structured storage engine designed and engineered from the ground up.  It allows for fast writes, reads, iteration and column organized key value storage.  
+
+# How is TidesDB different?
+TidesDB is different from most log structured type engines in that it does not use a tiered or leveled approach for storing disk sstables.  TidesDB tries to simplify some of the complexities with log-structured-merge tree's.  
+
+# Little run down
+
+![Screenshot from 2025-01-10 20-26-54](https://github.com/user-attachments/assets/1ac736f3-0901-44a3-b1d3-5cd6e4969c64)
+
+Data is stored in column families.  You store key value pairs.  When using TidesDB you can choose a hash table or skip list memory table.  Once this memory table get's to your configured threshold in bytes the key value pairs are flushed to disk sorted or not, depending on memtable.  A flush operation for a column family generates a new sstable with a unique name.  This sstable takes priority over the older ones for existing keys.  
+
+Column family sstables can be compacted manually or in the background partially, incrementally and automatically based on configured conditions.  A compaction uses step merge operations to merge pairs of sstables expiring keys if ttl is set, removing tombstoned values and merging older key value pairs, whilst trying to achieve a sorted block layout within the new merged sstable.  
+
+![Screenshot from 2025-01-10 20-27-27](https://github.com/user-attachments/assets/aa959305-70e1-4de3-9ba4-a5aa882afcdf)
+
+

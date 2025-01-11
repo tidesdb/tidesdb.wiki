@@ -1,0 +1,1 @@
+In TidesDB there are no range queries.  You have a cursor.  This cursor is used to iterate through your entire column family. The cursor in the background just walks memtable -> newest SSTable -> oldest SSTable.  Very simple.  This gives you the ability to write whatever query logic you must above it.  

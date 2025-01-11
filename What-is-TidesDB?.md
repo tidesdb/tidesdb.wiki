@@ -11,6 +11,7 @@ TidesDB is different from most log structured type engines in that it does not u
 Data is stored in column families.  You store key value pairs.  When using TidesDB you can choose a hash table or skip list memory table.  Once this memory table get's to your configured threshold in bytes the key value pairs are flushed to disk sorted or not, depending on memtable.  A flush operation for a column family generates a new sstable with a unique name.  This sstable takes priority over the older ones for existing keys. 
 
 ![Screenshot from 2025-01-10 20-36-18](https://github.com/user-attachments/assets/38f15cca-2a19-43c8-8b3e-c6fede119023)
+
 Each column family has a write ahead log which contains the contents of your state of your memtable.  Each operation is written to WAL before memtable.  The WAL is truncated on flush.  The WAL is also replayed on TidesDB start up for each column family. 
 
 Column family sstables can be compacted manually or in the background partially, incrementally and automatically based on configured conditions.  A compaction uses step merge operations to merge pairs of sstables expiring keys if ttl is set, removing tombstoned values and merging older key value pairs, whilst trying to achieve a sorted block layout within the new merged sstable.  

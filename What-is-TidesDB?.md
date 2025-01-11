@@ -8,7 +8,7 @@ TidesDB is different from most log structured type engines in that it does not u
 
 ![Screenshot from 2025-01-10 20-26-54](https://github.com/user-attachments/assets/1ac736f3-0901-44a3-b1d3-5cd6e4969c64)
 
-Data is stored in column families.  You store key value pairs.  Each column family is contained in its own directory under the main configured database directory.  When using TidesDB you can choose a hash table or skip list memory table.  Once this memory table get's to your configured threshold in bytes the key value pairs are flushed to disk sorted or not, depending on memtable.  A flush operation for a column family generates a new sstable with a unique name.  This sstable takes priority over the older ones for existing keys. 
+Data is stored in column families.  You store key value pairs.  Each column family is contained in its own directory under the main configured database directory.  When using TidesDB you can choose a hash table or skip list memory table.  Once this memory table get's to your configured threshold size in bytes the key value pairs are flushed to disk sorted or not, depending on memtable.  A flush operation for a column family generates a new sstable with a unique name.  This sstable takes priority over the older ones for existing keys. 
 
 ![Screenshot from 2025-01-10 20-36-18](https://github.com/user-attachments/assets/38f15cca-2a19-43c8-8b3e-c6fede119023)
 

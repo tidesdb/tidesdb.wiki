@@ -18,4 +18,4 @@ Column family sstables can be compacted manually using multi-threaded compaction
 
 ![Screenshot from 2025-01-10 20-27-27](https://github.com/user-attachments/assets/aa959305-70e1-4de3-9ba4-a5aa882afcdf)
 
-
+Again TidesDB is meant to be simple in it's approach but offer with that lot's of expression for the user and internally with it's certain policies.

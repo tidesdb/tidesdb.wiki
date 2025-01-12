@@ -1,5 +1,5 @@
 # What is TidesDB? 
-TidesDB is a passion project started by the lead maintainer Alex Gaetano Padula. It is a time-series log structured storage engine designed and engineered from the ground up.  It allows for fast writes, reads, iteration and column organized key value storage.  
+TidesDB is a passion project started by the lead maintainer Alex Gaetano Padula. It is log structured storage engine designed and engineered from the ground up.  It allows for fast writes, reads, iteration and column organized key value storage.  
 
 # How is TidesDB different?
 TidesDB is different from most log structured type engines in that it does not use a tiered or leveled approach for storing disk sstables.  TidesDB tries to simplify some of the complexities with log-structured-merge tree's.  

@@ -5,7 +5,7 @@ TidesDB is a passion project started by the lead maintainer Alex Gaetano Padula.
 TidesDB is different from most log structured type engines in that it does not use a tiered or leveled approach for storing or compacting disk sstables. Instead TidesDB uses a non-levelled approach for storage and an incremental and parallel approach for compactions. 
 
 # Little run down
-
+(TidesDB 1 does not support hash table memtable, this was a beta feature)
 ![Screenshot from 2025-01-10 20-26-54](https://github.com/user-attachments/assets/1ac736f3-0901-44a3-b1d3-5cd6e4969c64)
 
 Data is stored in column families.  You store key value pairs.  Each column family is contained in its own directory under the main configured database directory.  Once this memory table (skip list) get's to your configured threshold size in bytes (sum of all key value pairs) the key value pairs are flushed to disk sorted or not, depending on memtable.  A flush operation for a column family generates a new sstable with a unique name.  This sstable takes priority over the older ones for existing keys. 

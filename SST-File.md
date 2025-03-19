@@ -1,4 +1,4 @@
-![Screenshot from 2025-01-10 20-58-51](https://github.com/user-attachments/assets/0cb307e2-c471-4854-915c-8cd982d81685)
+![Screenshot from 2025-03-19 15-20-53](https://github.com/user-attachments/assets/97f4924e-c530-4275-8060-ac9873190daa)
 
 An SST file in TidesDB is a block-managed file. This file contains different blocks. The first block, if a column family is configured for bloom filters, will be a bloom filter block (serialized). After that, each block is a serialized key-value pair until the final block.
 

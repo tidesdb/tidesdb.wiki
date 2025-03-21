@@ -1,6 +1,7 @@
 Best refer to website, https://tidesdb.com/
 
-
+Outdated 
+--
 ### What is TidesDB
 https://github.com/tidesdb/tidesdb/wiki/What-is-TidesDB%3F
 

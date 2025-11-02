@@ -1,1 +1,0 @@
-In TidesDB you can set your key value pairs to live a certain time.  On compactions the system will remove these expired key value pairs internally.  The memtable whether skip list or hash table are also designed on traversals to tombstone key value pairs if ttl is set and expired.  

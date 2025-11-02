@@ -1,5 +1,0 @@
-![Screenshot from 2025-03-19 15-20-53](https://github.com/user-attachments/assets/97f4924e-c530-4275-8060-ac9873190daa)
-
-An SST file in TidesDB is a block-managed file. This file contains different blocks. The first block contains the mix and max key found inside the sstable. if a column family is configured for bloom filters, the next block will be a bloom filter block (serialized). After that, each block is a serialized key-value pair until the final block.
-
-The final block is a sorted binary hash array (SBHA). This block is used for block indices. Each entry is 24 bytes in size, containing a hashed key and an offset to the correct block on disk. We use this final block for equality retrieval operations. If we find a hashed key inside the SBHA, we can obtain the corresponding offset and seek directly to the key-value pair block. The SBHA is designed to be compact so that we can load it into memory and perform efficient binary search for an offset.  This is usually after the bloom check, again if configured.

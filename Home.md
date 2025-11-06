@@ -1,1 +1,1 @@
-To be updated soon.
+Visit https://tidesdb.com
